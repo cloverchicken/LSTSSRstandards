@@ -291,18 +291,9 @@ table.dpt tr.sep td{border-top:2px solid var(--line)}
 .hbtn{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;font-size:.8rem;font-weight:700;border-radius:8px;border:2px solid var(--pri-200);background:var(--pri-50);color:var(--pri-d);text-decoration:none;white-space:nowrap}
 .hbtn:hover{background:var(--pri);border-color:var(--pri);color:#fff}
 
-#gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
-body.locked{overflow:hidden}
-.gate-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.14);padding:28px;max-width:400px;width:100%;text-align:center}
-.gate-card h2{margin:6px 0 8px;font-size:1.35rem}
-.gate-card input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;margin-top:10px}
-.gate-card input:focus{outline:2px solid var(--pri);outline-offset:1px}
-.gate-err{color:#b91c1c;min-height:1.25em;font-size:.9rem;margin:8px 0 4px}
-.gate-btn{margin:6px auto 0}
 </style>
 </head>
-<body class="locked">
-<div id="gate" role="dialog" aria-modal="true" aria-label="Password"></div>
+<body>
 <div class="shell">
   <div class="sticky">
     <header class="top">
@@ -403,16 +394,6 @@ const tabs=[...document.querySelectorAll('[role=tab].pill')];
 let curTab=null;
 function openTab(id,focus){curTab=id;tabs.forEach((t,i)=>{const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on){$('#count').textContent=`${u('section')} ${i+1} / ${tabs.length}`;$('#prog').style.width=((i+1)/tabs.length*100)+'%';if(focus)t.focus()}});store.set('tab',id);if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
 tabs.forEach((t,i)=>{t.onclick=()=>{openTab(t.getAttribute('aria-controls'));window.scrollTo({top:0})};t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];openTab(n.getAttribute('aria-controls'),true)}}});
-const GATE_HASH=1341751698;
-function fnv1a(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h}
-const gateOK=()=>{try{return sessionStorage.getItem('sr_unlocked')==='1'}catch(e){return false}};
-const gateSet=()=>{try{sessionStorage.setItem('sr_unlocked','1')}catch(e){}};
-function initGate(){const g=document.getElementById('gate');if(!g)return;
- const unlock=()=>{g.style.display='none';document.body.classList.remove('locked')};
- if(gateOK()){unlock();return}
- g.innerHTML=`<form class="gate-card" id="gateForm"><p class="brand">${esc(u('brand'))}</p><h2>${esc(u('title'))}</h2><p class="note">${T('Enter the password to view the standards.','Nhập mật khẩu để xem bộ chuẩn.')}</p><input type="password" id="gatePw" autocomplete="current-password" placeholder="${T('Password','Mật khẩu')}" aria-label="${T('Password','Mật khẩu')}"><p class="gate-err" id="gateErr" role="alert"></p><button class="hbtn gate-btn" type="submit">${T('Unlock','Mở khóa')}</button></form>`;
- document.getElementById('gateForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('gatePw').value||'';if(fnv1a(v)===GATE_HASH){gateSet();unlock()}else{document.getElementById('gateErr').textContent=T('Incorrect password. Please try again.','Mật khẩu chưa đúng. Vui lòng thử lại.')}});
- const inp=document.getElementById('gatePw');if(inp&&inp.focus)inp.focus();}
 function renderAll(){document.documentElement.lang=VI()?'vi':'en';
  $('#brand').textContent=u('brand');$('.top h1').textContent=u('title');$('#foot').textContent=u('foot');
  document.title=u('title');
@@ -421,7 +402,6 @@ function renderAll(){document.documentElement.lang=VI()?'vi':'en';
  renderStd();
  if(curTab)openTab(curTab);}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;store.set('ui_lang',lang);renderAll()});
-initGate();
 renderAll();
 openTab('std');</script>
 </body>
