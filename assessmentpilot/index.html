@@ -528,7 +528,7 @@ function renderPlan(){const P=VI()?PLAN_VI:PLAN;
  {label:T('Stakes and risks','Nguyên tắc và rủi ro'),html:()=>`
   ${P.stakes?`<h3>${T('Stakes and safeguards','Nguyên tắc và bảo vệ')}</h3>${ul(P.stakes)}`:''}
   <h3>${T('Risks and mitigations','Rủi ro và biện pháp giảm thiểu')}</h3><div class="tbl"><table class="rsk"><thead><tr><th>${T('Risk','Rủi ro')}</th><th>${T('Mitigation','Biện pháp giảm thiểu')}</th></tr></thead><tbody>${P.risks.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`}
- ],head('',T('Plan for implementation of the SR assessment pilot','Kế hoạch triển khai thử nghiệm đánh giá NCKH'),{label:'Link file',title:'CIEC 26 0107 Plan for implementation of the SR assessment pilot.docx',url:'https://dinhthienly.sharepoint.com/:w:/r/sites/repository/Shared%20Documents/General/CIEC/2026-2027/1.%20Work%20Items/16.%20LSTS%20Student%20Standards/01.%20Scientific%20Research/2.%20Plan%20-%20Finance/CIEC%2026%200107%20Plan%20for%20implementation%20of%20the%20SR%20assessment%20pilot.docx?d=we9fbe31c82fa496d9881eb8bdc67eaff&csf=1&web=1&e=zYXiHE'}));}
+ ],head('',T('Implementation option for the SR assessment pilot','Phương án triển khai thử nghiệm đánh giá NCKH')));}
 
 /* ---------- standards ---------- */
 
