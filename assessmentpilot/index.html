@@ -673,7 +673,7 @@ const DP={
 let dom=store.get('dom','A');
 function renderStd(){const el=$('#std');const D=DATA24.domains.find(d=>d.code===dom);const L=o=>VI()?(o.vi||o.en):o.en;
  const tg={2:T('Grade 8 target','Mục tiêu lớp 8'),4:T('Grade 10 target','Mục tiêu lớp 10')};
- el.innerHTML=head('',T('LSTS Scientific Research Standards - Level descriptors','Chuẩn Nghiên cứu khoa học LSTS - Mô tả mức'))+
+ el.innerHTML=head('',T('LSTS Scientific Research Standards - Level descriptors','Chuẩn Nghiên cứu khoa học LSTS - Mô tả mức'),{label:'Link file',title:'CIEC 24 1204 Scientific Research Standards - Level descriptors - VI-EN.xlsx',url:'https://dinhthienly.sharepoint.com/:b:/s/repository/IQAX-2lIHb8bRICNE4iLdxcdAYlvJ45r7VUGF_IbW50jU8g?e=Vdp9y0'})+
  ` <div class="tabs dgrid" role="tablist">${DATA24.domains.map(d=>`<button role="tab" data-dm="${d.code}" aria-selected="${d.code===dom}">${kn(d.code)} ${esc(L(d.title))}</button>`).join('')}</div>
  <div class="sub fade-in" data-d="${D.code}">
  <h3>${kn(D.code)} ${esc(L(D.title))}</h3>
